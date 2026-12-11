@@ -9,7 +9,6 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta http-equiv="refresh" content="1;url=https://claude.ai/artifact/3t95JxxARL6yhJoMV2UGnB">
 <style>
 html,body{height:100%;margin:0;background:#0B0B0D;color:#F4EBD0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif}
 main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;box-sizing:border-box}
@@ -23,11 +22,11 @@ a{color:#E9CF80;font-size:16px;padding:12px 22px;border:1px solid #D4AF37;border
 <main>
 <img src="icon-192.png" alt="夢想清單檢核器 LOGO" width="112" height="112">
 <h1>夢想清單檢核器</h1>
-<p>正在開啟 App…</p>
-<a href="https://claude.ai/artifact/3t95JxxARL6yhJoMV2UGnB">沒有自動跳轉？點這裡開啟</a>
+<p id="msg">點下方按鈕開啟 App</p>
+<a href="https://claude.ai/artifact/3t95JxxARL6yhJoMV2UGnB">開啟 App</a>
 </main>
 <script>
-setTimeout(function(){location.replace("https://claude.ai/artifact/3t95JxxARL6yhJoMV2UGnB")},400);
+if(/[?&]go=1/.test(location.search)){document.getElementById("msg").textContent="正在開啟 App…";setTimeout(function(){location.replace("https://claude.ai/artifact/3t95JxxARL6yhJoMV2UGnB")},300)}
 </script>
 </body>
 </html>
