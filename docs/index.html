@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人脈盒</title>
+<meta name="description" content="人脈盒啟動頁">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13254a">
+<meta name="apple-mobile-web-app-title" content="人脈盒">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#13254a;--gold:#c9a75e;--cream:#e9dfc8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--navy);color:var(--cream);font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center}
+img{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 1px rgba(201,167,94,.45)}
+h1{color:var(--gold);font-size:30px;letter-spacing:.35em;margin:22px 0 4px;padding-left:.35em}
+.en{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.32em;opacity:.65}
+.rule{width:160px;height:1px;background:var(--gold);opacity:.5;margin:20px auto}
+a.go{display:inline-block;margin-top:6px;padding:12px 30px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:3px;letter-spacing:.2em;font-size:16px}
+a.go:active{background:var(--gold);color:var(--navy)}
+.msg{font-family:system-ui,sans-serif;font-size:14px;opacity:.75;margin-top:16px;line-height:1.7}
+.setup{display:none;max-width:420px;margin-top:22px;text-align:left;font-family:system-ui,sans-serif;font-size:14px;line-height:1.8;border:1px solid rgba(201,167,94,.4);border-radius:4px;padding:14px 18px}
+.setup b{color:var(--gold)}
+.setup-mode .setup{display:block}
+.setup-mode .msg{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="人脈盒 Logo">
+  <h1>人脈盒</h1>
+  <div class="en">PERSONAL NETWORK</div>
+  <div class="rule"></div>
+  <a class="go" id="go" href="https://claude.ai/artifact/J2ehv2f61DRvpabexidxdf">開啟人脈盒</a>
+  <p class="msg" id="msg">正在開啟…</p>
+  <div class="setup">
+    <b>加到主畫面（只要做一次）</b><br>
+    iPhone：用 Safari 開這頁 → 下方「分享」→「加入主畫面」→ 新增。<br>
+    Android：用 Chrome 開這頁 → 右上「⋮」→「加到主畫面」→ 新增。<br>
+    之後從主畫面點人脈盒圖示，會自動跳到 App；第一次要先在瀏覽器登入 claude.ai。
+  </div>
+</main>
+<script>
+// 一般開啟：直接轉到人脈盒。網址帶 ?setup：停在這頁讓你加到主畫面，並把網址改回乾淨版本（iPhone 會存目前網址）。
+(function(){
+  var APP='https://claude.ai/artifact/J2ehv2f61DRvpabexidxdf';
+  if(/[?&]setup\b/.test(location.search)){
+    document.body.className='setup-mode';
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+    return;
+  }
+  location.replace(APP);
+  setTimeout(function(){ var m=document.getElementById('msg'); if(m) m.textContent='沒有自動跳轉的話，請按上面的按鈕。'; },2500);
+})();
+</script>
+</body>
+</html>
